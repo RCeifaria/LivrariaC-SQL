@@ -39,7 +39,14 @@
             btnCliente = new Button();
             btnFunc = new Button();
             pneLogo = new Panel();
+            livrariaAlt = new Label();
+            fundo = new Panel();
+            pictureBox1 = new PictureBox();
+            frmFuncionario1 = new frmFuncionario();
             pneMenu.SuspendLayout();
+            pneLogo.SuspendLayout();
+            fundo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pneMenu
@@ -58,7 +65,7 @@
             pneMenu.Dock = DockStyle.Left;
             pneMenu.Location = new Point(0, 0);
             pneMenu.Name = "pneMenu";
-            pneMenu.Size = new Size(220, 502);
+            pneMenu.Size = new Size(220, 548);
             pneMenu.TabIndex = 0;
             // 
             // btnCaixa
@@ -182,22 +189,70 @@
             // pneLogo
             // 
             pneLogo.BackColor = SystemColors.ActiveCaptionText;
+            pneLogo.Controls.Add(livrariaAlt);
             pneLogo.Dock = DockStyle.Top;
             pneLogo.Location = new Point(0, 0);
             pneLogo.Name = "pneLogo";
             pneLogo.Size = new Size(220, 125);
             pneLogo.TabIndex = 0;
             // 
+            // livrariaAlt
+            // 
+            livrariaAlt.AutoSize = true;
+            livrariaAlt.BackColor = Color.FromArgb(255, 128, 128);
+            livrariaAlt.Font = new Font("Showcard Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            livrariaAlt.ForeColor = SystemColors.ControlText;
+            livrariaAlt.Location = new Point(12, 59);
+            livrariaAlt.Name = "livrariaAlt";
+            livrariaAlt.Size = new Size(197, 21);
+            livrariaAlt.TabIndex = 1;
+            livrariaAlt.Text = "Livraria Alternativa";
+            // 
+            // fundo
+            // 
+            fundo.BackColor = SystemColors.ActiveCaptionText;
+            fundo.Controls.Add(frmFuncionario1);
+            fundo.Controls.Add(pictureBox1);
+            fundo.Location = new Point(222, 0);
+            fundo.Name = "fundo";
+            fundo.Size = new Size(902, 596);
+            fundo.TabIndex = 1;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = SystemColors.ButtonFace;
+            pictureBox1.Image = Properties.Resources.reading_book;
+            pictureBox1.InitialImage = Properties.Resources.reading_book;
+            pictureBox1.Location = new Point(184, 99);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(532, 346);
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
+            pictureBox1.Click += pictureBox1_Click;
+            // 
+            // frmFuncionario1
+            // 
+            frmFuncionario1.BackColor = SystemColors.Info;
+            frmFuncionario1.Location = new Point(0, 0);
+            frmFuncionario1.Name = "frmFuncionario1";
+            frmFuncionario1.Size = new Size(899, 548);
+            frmFuncionario1.TabIndex = 1;
+            // 
             // frmMenu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 502);
+            ClientSize = new Size(1122, 548);
+            Controls.Add(fundo);
             Controls.Add(pneMenu);
             Name = "frmMenu";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "frmMenu";
             pneMenu.ResumeLayout(false);
+            pneLogo.ResumeLayout(false);
+            pneLogo.PerformLayout();
+            fundo.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -214,5 +269,9 @@
         private Button btnLivro;
         private Button btnFone;
         private Button btnCliente;
+        private Label livrariaAlt;
+        private Panel fundo;
+        private PictureBox pictureBox1;
+        private frmFuncionario frmFuncionario1;
     }
 }

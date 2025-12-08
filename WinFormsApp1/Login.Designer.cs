@@ -37,7 +37,8 @@
             label1 = new Label();
             pictureBox1 = new PictureBox();
             panel2 = new Panel();
-            label6 = new Label();
+            btnAcesso = new Label();
+            btnEncerrar = new Label();
             pictureBox2 = new PictureBox();
             panel6 = new Panel();
             panel7 = new Panel();
@@ -148,7 +149,8 @@
             // 
             // panel2
             // 
-            panel2.Controls.Add(label6);
+            panel2.Controls.Add(btnAcesso);
+            panel2.Controls.Add(btnEncerrar);
             panel2.Controls.Add(pictureBox2);
             panel2.Controls.Add(panel6);
             panel2.Controls.Add(label4);
@@ -161,18 +163,31 @@
             panel2.TabIndex = 1;
             panel2.Paint += panel2_Paint_1;
             // 
-            // label6
+            // btnAcesso
             // 
-            label6.AutoSize = true;
-            label6.BackColor = Color.FromArgb(255, 192, 128);
-            label6.Font = new Font("Showcard Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label6.ForeColor = SystemColors.ActiveCaptionText;
-            label6.Location = new Point(324, 388);
-            label6.Name = "label6";
-            label6.Size = new Size(70, 18);
-            label6.TabIndex = 8;
-            label6.Text = "Acessar";
-            label6.Click += label6_Click;
+            btnAcesso.AutoSize = true;
+            btnAcesso.BackColor = Color.FromArgb(255, 192, 128);
+            btnAcesso.Font = new Font("Showcard Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAcesso.ForeColor = SystemColors.ActiveCaptionText;
+            btnAcesso.Location = new Point(200, 433);
+            btnAcesso.Name = "btnAcesso";
+            btnAcesso.Size = new Size(70, 18);
+            btnAcesso.TabIndex = 10;
+            btnAcesso.Text = "Acessar";
+            btnAcesso.Click += btnAcesso_Click;
+            // 
+            // btnEncerrar
+            // 
+            btnEncerrar.AutoSize = true;
+            btnEncerrar.BackColor = Color.FromArgb(255, 192, 128);
+            btnEncerrar.Font = new Font("Showcard Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnEncerrar.ForeColor = SystemColors.ActiveCaptionText;
+            btnEncerrar.Location = new Point(324, 433);
+            btnEncerrar.Name = "btnEncerrar";
+            btnEncerrar.Size = new Size(84, 18);
+            btnEncerrar.TabIndex = 9;
+            btnEncerrar.Text = "Encerrar";
+            btnEncerrar.Click += btnEncerrar_Click;
             // 
             // pictureBox2
             // 
@@ -263,11 +278,11 @@
             // txtLogin
             // 
             txtLogin.BorderStyle = BorderStyle.None;
-            txtLogin.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtLogin.Font = new Font("Sylfaen", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtLogin.Location = new Point(61, 4);
             txtLogin.MaxLength = 20;
             txtLogin.Name = "txtLogin";
-            txtLogin.Size = new Size(361, 24);
+            txtLogin.Size = new Size(361, 27);
             txtLogin.TabIndex = 8;
             txtLogin.TextChanged += txtLogin_TextChanged;
             // 
@@ -341,8 +356,9 @@
         private Label label5;
         private TextBox txtLogin;
         private TextBox txtSenha;
-        private Label label6;
         private Panel panel7;
         private Panel panel8;
+        private Label btnEncerrar;
+        private Label btnAcesso;
     }
 }

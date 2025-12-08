@@ -10,7 +10,7 @@ namespace WinFormsApp1
 
         // Estabelecendo conexão com banco de dados SQL server
 
-        Microsoft.Data.SqlClient.SqlConnection cn = new Microsoft.Data.SqlClient.SqlConnection(@"Data source=SONS\SQLEXPRESS;integrated security=SSPI;Catalog=db_livraria");
+        Microsoft.Data.SqlClient.SqlConnection cn = new Microsoft.Data.SqlClient.SqlConnection(@"Data source=SONS\SQLEXPRESS;integrated security=SSPI;initial Catalog=db_livraria; TrustServerCertificate=True");
         Microsoft.Data.SqlClient.SqlCommand cm = new Microsoft.Data.SqlClient.SqlCommand();
         Microsoft.Data.SqlClient.SqlDataReader dt;
 
@@ -54,14 +54,72 @@ namespace WinFormsApp1
 
         }
 
-        private void label6_Click(object sender, EventArgs e)
-        {
-
-        }
+        
 
         private void btnSenha_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void txtSenha_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnEncerrar_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAcesso_Click(object sender, EventArgs e)
+        {
+            {
+                if (txtLogin.Text == "" || txtSenha.Text == "")
+                {
+                    MessageBox.Show("Por favor, insira o nome de usuário e senha.", "Atenção aos campos obrigatórios", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+
+                }
+
+                else
+                {
+                    try
+                    {
+                        cn.Open();
+                        cm.CommandText = " SELECT * FROM tbL_atendente where ds_login = ('" + txtLogin.Text + "') and ds_Senha = ('" + txtSenha.Text + "')";
+                        cm.Connection = cn;
+                        dt = cm.ExecuteReader();
+
+
+                        if (dt.HasRows)
+                        {
+
+                            frmMenu menu = new frmMenu();
+                            menu.Show();
+                            this.Hide();
+                        }
+
+                        else
+                        {
+                            MessageBox.Show("Usuário ou senha inválidos!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            txtLogin.Clear();
+                            txtSenha.Clear();
+                            txtLogin.Focus();
+
+                        }
+
+                    }
+                    catch (Exception erro)
+                    {
+                        MessageBox.Show(erro.Message);
+                        cn.Close();
+                    }
+
+                    finally
+                    {
+                        cn.Close();
+                    }
+                }
+            }
         }
     }
 }
