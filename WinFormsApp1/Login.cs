@@ -10,7 +10,7 @@ namespace WinFormsApp1
 
         // Estabelecendo conexão com banco de dados SQL server
 
-        Microsoft.Data.SqlClient.SqlConnection cn = new Microsoft.Data.SqlClient.SqlConnection(@"Data source=SONS\SQLEXPRESS;integrated security=SSPI;initial Catalog=db_livraria");
+        Microsoft.Data.SqlClient.SqlConnection cn = new Microsoft.Data.SqlClient.SqlConnection(@"Data source=SONS\SQLEXPRESS;integrated security=SSPI;initial Catalog=db_livraria; TrustServerCertificate=True");
         Microsoft.Data.SqlClient.SqlCommand cm = new Microsoft.Data.SqlClient.SqlCommand();
         Microsoft.Data.SqlClient.SqlDataReader dt;
 
